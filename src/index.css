@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-800;
+  }
+}
+
+@layer components {
+  /* Existing styles (if any) can remain, but adding file editing styles here */
+
+  .card {
+    @apply bg-white rounded-2xl shadow-soft border border-gray-100 p-8 hover:shadow-soft-lg transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-primary-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-700 px-8 py-3.5 rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent-yellow text-gray-800 px-8 py-3.5 rounded-xl font-semibold hover:bg-yellow-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 bg-white;
+  }
+
+  .breadcrumb {
+    @apply text-sm text-gray-500 mb-4;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-gray-900 mb-2;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-gray-900 mb-3;
+  }
+
+  /* Header offset class to push content below fixed header */
+  .header-offset {
+    padding-top: 80px;
+    /* Adjust based on your header height */
+  }
+}
