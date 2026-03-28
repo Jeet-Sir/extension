@@ -1,3 +1,5 @@
+/* global chrome */
+
 import { DJANGO_API_URL } from '../../config';
 
 const API_BASE_URL = DJANGO_API_URL;

@@ -1,3 +1,5 @@
+/* global chrome */
+
 // src/context/SharedDataContext.js
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 

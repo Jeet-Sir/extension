@@ -1,3 +1,5 @@
+/* global chrome */
+
 import { DJANGO_API_URL } from '../../config';
 
 // /* global chrome */

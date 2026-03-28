@@ -153,7 +153,16 @@ export const EmailLogin = async (params, onStatusUpdate) => {
                 page_title: tab.title,
                 fields: extractedFields.fields,
                 userDocuments: userDocuments,
-                userId: userProfile?.id || userProfile?.user_id || userProfile?.email || 'anonymous'
+                userId:
+                    userProfile?.userId ||
+                    userProfile?.id ||
+                    userProfile?.user_id ||
+                    userProfile?.user?.userId ||
+                    userProfile?.user?.id ||
+                    userProfile?.user?.user_id ||
+                    userProfile?.email ||
+                    userProfile?.user?.email ||
+                    'anonymous'
             }
         });
 

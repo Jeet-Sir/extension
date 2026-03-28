@@ -1,3 +1,5 @@
+/* global chrome */
+
 import React, { useState, useEffect } from 'react';
 import { saveLearnedFormData } from '../services/API/LearningAPI';
 import { useNavigate } from 'react-router-dom';

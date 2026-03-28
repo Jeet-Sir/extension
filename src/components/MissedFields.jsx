@@ -1,3 +1,5 @@
+/* global chrome */
+
 import React, { useState, useEffect } from 'react';
 import Footer from './Footer';
 import { Database } from 'lucide-react';
@@ -5,6 +7,7 @@ import { Database } from 'lucide-react';
 const YourDetails = ({ user }) => {
 
     const [notFilledData, setNotFilledData] = useState(null);
+    const [, setStatus] = useState('');
 
     useEffect(() => {
         chrome.storage.session.get('autoFillDataResult', (data) => {

@@ -1,8 +1,11 @@
+/* global chrome */
+
 import React, { useState, useEffect, useRef } from 'react';
 import './ChatSidePanel.css';
 import useJWTAuth from '../hooks/useJWTAuth';
 import jwtAuthService from '../services/API/JWTAuthService';
 import { Send, Paperclip, FileText, MessageSquare, Database, Play, Copy, RefreshCw, ChevronDown, ChevronUp, Sparkles, User, HelpCircle } from 'lucide-react';
+import { NODE_API_URL } from '../config';
 
 const SuggestedFillsGroup = ({ fills, onExecute, showDebug }) => {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -67,8 +70,6 @@ const SuggestedFillsGroup = ({ fills, onExecute, showDebug }) => {
     );
 };
 
-import { NODE_API_URL } from '../config';
-
 const SHOW_DEBUG_CONTROLS = false;
 
 const ChatSidePanel = () => {
@@ -86,6 +87,18 @@ const ChatSidePanel = () => {
     const messagesEndRef = useRef(null);
     const fileInputRef = useRef(null);
     const messagesLoaded = useRef(false);
+
+    const getCanonicalUserId = (userCandidate = user) => (
+        userCandidate?.userId ||
+        userCandidate?.id ||
+        userCandidate?.user_id ||
+        userCandidate?.user?.userId ||
+        userCandidate?.user?.id ||
+        userCandidate?.user?.user_id ||
+        userCandidate?.email ||
+        userCandidate?.user?.email ||
+        'anonymous'
+    );
 
     const normalizeDocuments = (docsCandidate) => {
         if (Array.isArray(docsCandidate)) {
@@ -180,7 +193,7 @@ const ChatSidePanel = () => {
     }, []);
 
     const loadUserDocuments = async () => {
-        const userId = user?.id || user?.user_id || user?.email || 'anonymous';
+        const userId = getCanonicalUserId();
 
         // 1. Try to load from local storage first (fast)
         const saved = localStorage.getItem(`userDocuments_${userId}`);
@@ -224,7 +237,7 @@ const ChatSidePanel = () => {
     }, [user]);
 
     const loadUserProfile = () => {
-        const userId = user?.id || user?.user_id || user?.email || 'anonymous';
+        const userId = getCanonicalUserId();
         const saved = localStorage.getItem(`userProfile_${userId}`);
         if (saved) {
             setUserProfile(JSON.parse(saved));
@@ -234,13 +247,13 @@ const ChatSidePanel = () => {
     };
 
     const saveUserDocuments = (docs) => {
-        const userId = user?.id || user?.user_id || user?.email || 'anonymous';
+        const userId = getCanonicalUserId();
         localStorage.setItem(`userDocuments_${userId}`, JSON.stringify(docs));
         setUserDocuments(docs);
     };
 
     const saveUserProfile = (profile) => {
-        const userId = user?.id || user?.user_id || user?.email || 'anonymous';
+        const userId = getCanonicalUserId();
         localStorage.setItem(`userProfile_${userId}`, JSON.stringify(profile));
         setUserProfile(profile);
     };
@@ -284,7 +297,7 @@ const ChatSidePanel = () => {
                 validation: f.validation || null
             })) || [];
 
-            const userId = user?.id || user?.user_id || user?.email || 'anonymous';
+            const userId = getCanonicalUserId();
 
             // Format history: exclude current message which is `userMsgContent` (sent as 'message')
             // and filter out system messages or complex objects if needed, but simple role/content is fine.
@@ -357,7 +370,7 @@ const ChatSidePanel = () => {
                     body: JSON.stringify({
                         fileName: file.name,
                         fileDataUri: base64,
-                        userId: user?.id || user?.user_id || user?.email || 'anonymous'
+                        userId: getCanonicalUserId()
                     })
                 });
 
@@ -605,7 +618,7 @@ const ChatSidePanel = () => {
                     page_title: currentFormData.page_title,
                     fields: currentFormData.fields,
                     userDocuments: userDocuments, // Send our local vault docs
-                    userId: user?.id || user?.user_id || user?.email || 'anonymous'
+                    userId: getCanonicalUserId()
                 }
             });
 

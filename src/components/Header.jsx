@@ -1,3 +1,5 @@
+/* global chrome */
+
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import DataSourceSelector from './DataSourceSelector';
@@ -34,6 +36,8 @@ const Header = ({ user, onLogout, newDataCount, onLoadDocuments, isSyncingDocume
   const [currentDataSource, setCurrentDataSource] = useState(null);
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [, setIsSwitchingDataSource] = useState(false);
+  const [, setDataSourceStatus] = useState('');
   const filteredUsers = savedUsers.filter(([email, data]) =>
     (data.name || email).toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -167,16 +171,16 @@ const Header = ({ user, onLogout, newDataCount, onLoadDocuments, isSyncingDocume
 
   // Handle data source selection
   const handleAccountSelect = async (email, data) => {
-    setLoading(true);
+    setIsSwitchingDataSource(true);
 
     const isSharedAccount = data.type === 'shared';
     const displayName = data.name || email.split('@')[0];
 
-    setStatus(`${isSharedAccount ? `Switching to ${displayName}'s data` : 'Using my own data'}...`);
+    setDataSourceStatus(`${isSharedAccount ? `Switching to ${displayName}'s data` : 'Using my own data'}...`);
 
     if (!email || !data) {
-      setStatus('Data source not found');
-      setTimeout(() => setLoading(false), 3000);
+      setDataSourceStatus('Data source not found');
+      setTimeout(() => setIsSwitchingDataSource(false), 3000);
       return;
     }
 
@@ -213,16 +217,16 @@ const Header = ({ user, onLogout, newDataCount, onLoadDocuments, isSyncingDocume
         });
       }
 
-      setStatus(`Now using ${isSharedAccount ? `${displayName}'s` : 'your own'} data for autofill`);
+      setDataSourceStatus(`Now using ${isSharedAccount ? `${displayName}'s` : 'your own'} data for autofill`);
       setTimeout(() => {
-        setLoading(false);
-        setStatus('');
+        setIsSwitchingDataSource(false);
+        setDataSourceStatus('');
       }, 2000);
 
     } catch (err) {
       console.error('Error selecting data source:', err);
-      setStatus('Error selecting data source');
-      setTimeout(() => setLoading(false), 3000);
+      setDataSourceStatus('Error selecting data source');
+      setTimeout(() => setIsSwitchingDataSource(false), 3000);
     }
   };
 
@@ -351,7 +355,7 @@ const Header = ({ user, onLogout, newDataCount, onLoadDocuments, isSyncingDocume
                 {/* Menu Items */}
                 <div className="py-1">
                   <a
-                    href={`${WEBSITE_URL}/profile`}
+                    href={`${WEBSITE_URL}/dashboard?tab=profile`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full px-3 py-1.5 text-left text-white/90 hover:bg-white/10 hover:text-blue-300 transition-all duration-200 flex items-center gap-2 group"
@@ -367,7 +371,7 @@ const Header = ({ user, onLogout, newDataCount, onLoadDocuments, isSyncingDocume
                   </a>
 
                   <a
-                    href={`${WEBSITE_URL}/docs`}
+                    href={`${WEBSITE_URL}/dashboard?tab=documents`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full px-3 py-1.5 text-left text-white/90 hover:bg-white/10 hover:text-blue-300 transition-all duration-200 flex items-center gap-2 group"

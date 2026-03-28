@@ -1,3 +1,5 @@
+/* global chrome */
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import './index.css';
@@ -35,6 +37,9 @@ function AppInner() {
   const [newDataCount, setNewDataCount] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState('Loading SabApplier AI...');
   const [onboardingStatusMessage, setOnboardingStatusMessage] = useState('');
+  const onStatusUpdate = useCallback((message) => {
+    setError(message || null);
+  }, []);
 
   // Use JWT authentication hook
   const {
@@ -133,7 +138,7 @@ function AppInner() {
     return () => chrome.runtime.onMessage.removeListener(handler);
   }, [navigate]);
 
-  // Listen for showToast messages from background
+  // Listen for showToast messages from background ok i am
   useEffect(() => {
     if (!chrome?.runtime?.onMessage) return;
     const handler = (message, sender, sendResponse) => {
@@ -321,7 +326,7 @@ function AppInner() {
               }
             }
           }, () => {
-            console.log('✅ autoFillData2 updated in storage:', updatedAutoFillData2);
+            console.log('✅ autoFillData2 updated in storage:', updatedAutoFillData);
           });
 
           // send the new data to backend
